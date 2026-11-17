@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="500" viewBox="0 0 680 500" font-family="Segoe UI, Arial, sans-serif">
+<title>Blitzen24 W6100 socket map</title>
+<style>.s{fill:#F1EFE8;stroke:#5F5E5A}.st{fill:#2C2C2A;font-size:14px;font-weight:600}.ss{fill:#5F5E5A;font-size:12px}.p{fill:#2C2C2A;font-size:13px;font-weight:600}.ps{fill:#5F5E5A;font-size:12px}.h{fill:#EEEDFE;stroke:#534AB7}.ht{fill:#3C3489;font-size:14px;font-weight:600}.hs{fill:#534AB7;font-size:12px}.v{fill:#E1F5EE;stroke:#0F6E56}.vt{fill:#085041;font-size:14px;font-weight:600}.vs{fill:#0F6E56;font-size:12px}.f{fill:#FAECE7;stroke:#993C1D}.ft{fill:#712B13;font-size:14px;font-weight:600}.fs{fill:#993C1D;font-size:12px}.l{stroke:#888780;stroke-width:1}text{dominant-baseline:central}.c{text-anchor:middle}</style>
+<rect width="680" height="500" fill="#FFFFFF"/>
+<text class="ss" x="40" y="22">Socket (RX buffer)</text><text class="ss" x="154" y="22">Protocol and port</text><text class="ss" x="364" y="22">Used by</text>
+
+<rect class="s" x="40" y="40" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="54">Socket 0</text><text class="ss c" x="90" y="72">RX 1 KB</text>
+<text class="p" x="154" y="54">UDP 68, then UDP 53</text><text class="ps" x="154" y="72">DHCP at boot, DNS lookups</text>
+<line class="l" x1="344" y1="62" x2="352" y2="62"/>
+<rect class="v" x="354" y="40" width="286" height="44" rx="6" stroke-width="0.75"/><text class="vt" x="366" y="54">Cog 0, on demand</text><text class="vs" x="366" y="72">Boot code, then the task serving the page</text>
+
+<rect class="s" x="40" y="92" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="106">Socket 1</text><text class="ss c" x="90" y="124">RX 2 KB</text>
+<text class="p" x="154" y="106">TCP 80, listen</text><text class="ps" x="154" y="124">Web server</text>
+<line class="l" x1="344" y1="114" x2="352" y2="114"/>
+<rect class="h" x="354" y="92" width="286" height="44" rx="6" stroke-width="0.75"/><text class="ht" x="366" y="106">Cog 0, task 0</text><text class="hs" x="366" y="124">Also reads SIR for every task</text>
+
+<rect class="s" x="40" y="144" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="158">Socket 2</text><text class="ss c" x="90" y="176">RX 2 KB</text>
+<text class="p" x="154" y="158">TCP 80, listen</text><text class="ps" x="154" y="176">Web server</text>
+<line class="l" x1="344" y1="166" x2="352" y2="166"/>
+<rect class="h" x="354" y="144" width="286" height="44" rx="6" stroke-width="0.75"/><text class="ht" x="366" y="158">Cog 0, task 1</text><text class="hs" x="366" y="176">Started with TASKSPIN</text>
+
+<rect class="s" x="40" y="196" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="210">Socket 3</text><text class="ss c" x="90" y="228">RX 4 KB</text>
+<text class="p" x="154" y="210">UDP 5568 or UDP 4048</text><text class="ps" x="154" y="228">E1.31 or DDP pixel data</text>
+<line class="l" x1="344" y1="218" x2="352" y2="218"/>
+<rect class="f" x="354" y="196" width="286" height="44" rx="6" stroke-width="0.75"/><text class="ft" x="366" y="210">Fast-RX cog</text><text class="fs" x="366" y="228">Cog 0 opens it, then starts the cog</text>
+
+<rect class="s" x="40" y="248" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="262">Socket 4</text><text class="ss c" x="90" y="280">RX 2 KB</text>
+<text class="p" x="154" y="262">TCP 80, listen</text><text class="ps" x="154" y="280">Web server</text>
+<line class="l" x1="344" y1="270" x2="352" y2="270"/>
+<rect class="h" x="354" y="248" width="286" height="44" rx="6" stroke-width="0.75"/><text class="ht" x="366" y="262">Cog 0, task 3</text><text class="hs" x="366" y="280">Started with TASKSPIN</text>
+
+<rect class="s" x="40" y="300" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="314">Socket 5</text><text class="ss c" x="90" y="332">RX 2 KB</text>
+<text class="p" x="154" y="314">TCP 80, listen</text><text class="ps" x="154" y="332">Web server</text>
+<line class="l" x1="344" y1="322" x2="352" y2="322"/>
+<rect class="h" x="354" y="300" width="286" height="44" rx="6" stroke-width="0.75"/><text class="ht" x="366" y="314">Cog 0, task 2</text><text class="hs" x="366" y="332">Started with TASKSPIN</text>
+
+<rect class="s" x="40" y="352" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="366">Socket 6</text><text class="ss c" x="90" y="384">RX 2 KB</text>
+<text class="p" x="154" y="366">TCP client to port 80</text><text class="ps" x="154" y="384">Firmware server, OTA</text>
+<line class="l" x1="344" y1="374" x2="352" y2="374"/>
+<rect class="v" x="354" y="352" width="286" height="44" rx="6" stroke-width="0.75"/><text class="vt" x="366" y="366">Cog 0, on demand</text><text class="vs" x="366" y="384">The task serving Config or Upgrade</text>
+
+<rect class="s" x="40" y="404" width="100" height="44" rx="6" stroke-width="0.75"/><text class="st c" x="90" y="418">Socket 7</text><text class="ss c" x="90" y="436">RX 1 KB</text>
+<text class="p" x="154" y="418">UDP 5353, multicast</text><text class="ps" x="154" y="436">mDNS (hostname.local)</text>
+<line class="l" x1="344" y1="426" x2="352" y2="426"/>
+<rect class="v" x="354" y="404" width="286" height="44" rx="6" stroke-width="0.75"/><text class="vt" x="366" y="418">Cog 0, task 0</text><text class="vs" x="366" y="436">Answered when its SIR bit is set</text>
+
+<text class="ss" x="40" y="476">Purple: cog 0 web task · Teal: cog 0 service socket · Coral: fast-RX cog · All sockets have a 2 KB TX buffer</text>
+</svg>
