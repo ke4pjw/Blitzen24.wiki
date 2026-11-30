@@ -33,6 +33,7 @@ The pages below go into each part in detail.
 | [Cog and memory map](Cog-and-memory-map) | Every cog the firmware starts, and how each one uses hub RAM and its LUT. Includes a diagram. |
 | [W6100 sockets and cog 0 networking](W6100-sockets-and-cog-0-networking) | What each of the W6100's 8 sockets is used for, and how cog 0 switches between its web tasks. Includes two diagrams. |
 | [P2 pin map](P2-pin-map) | What each of the 64 P2 I/O pins connects to, grouped by device. Includes a diagram. |
+| [Blitzen Bootmaker](Blitzen-Bootmaker) | The Windows tool that downloads firmware and makes bootable SD cards: what the P2 needs from a card, how Bootmaker lays it out, checks and fixes it, and how it's built and released. |
 
 ## Source code and downloads
 
@@ -42,6 +43,7 @@ The pages below go into each part in detail.
 | Source mirror | [github.com/ke4pjw/Blitzen24](https://github.com/ke4pjw/Blitzen24) |
 | Release history | [CHANGELOG.md](https://griswoldfx.visualstudio.com/_git/Blitzen%2024?path=/CHANGELOG.md) |
 | Firmware download | [Blitzen 24 Edge 2.6.7 (Rocklin).zip](https://filesgriswoldfxcom.blob.core.windows.net/firmware/Blitzen24/Blitzen%2024%20Edge%202.6.7%20(Rocklin).zip): everything that goes on the SD card |
+| SD card tool | [Blitzen Bootmaker 1.2.0 installer](https://filesgriswoldfxcom.blob.core.windows.net/tools/BlitzenBootmaker/BlitzenBootmakerSetup-1.2.0.exe), for Windows. It downloads the firmware and makes bootable cards. |
 | Updates and discussion | [Parallax Forums updates thread](https://forums.parallax.com/discussion/174560/blitzen-24-e1-31-pixel-light-controller-updates-thread/) |
 | Bugs and features | [Boards](https://griswoldfx.visualstudio.com/Blitzen%2024/_boards) in this project |
 
