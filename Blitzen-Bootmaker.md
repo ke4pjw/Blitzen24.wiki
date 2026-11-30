@@ -1,5 +1,15 @@
 Blitzen Bootmaker is a Windows tool that puts Blitzen 24 firmware on a microSD card so the P2 Edge can boot from it, and checks and repairs cards that won't boot. The current release is **1.2.0**.
 
+**Contents**
+
+- [What it does](#what-it-does)
+- [What the P2 needs from the card](#what-the-p2-needs-from-the-card)
+- [How Bootmaker lays out a fresh card](#how-bootmaker-lays-out-a-fresh-card)
+- [Check card](#check-card)
+- [Fix boot file](#fix-boot-file)
+- [Self-update](#self-update)
+- [Building and releasing](#building-and-releasing)
+- [Download](#download)
 
 ## What it does
 

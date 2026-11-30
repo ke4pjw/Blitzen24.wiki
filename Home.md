@@ -2,6 +2,15 @@ Blitzen 24 Edge is an Ethernet pixel controller for holiday and show lighting. I
 
 The current release is **2.6.7 (Rocklin)**, released 2026-11-13.
 
+**Contents**
+
+- [What it does](#what-it-does)
+- [How it fits together](#how-it-fits-together)
+- [Wiki contents](#wiki-contents)
+- [Source code and downloads](#source-code-and-downloads)
+  - [Repository layout](#repository-layout)
+- [Building the firmware](#building-the-firmware)
+  - [Tools](#tools)
 
 ## What it does
 

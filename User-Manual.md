@@ -1,5 +1,38 @@
 This manual covers setting up and running a Blitzen 24 Edge: making a bootable SD card, getting it on the network, mapping E1.31 and DDP, color order and pixel tests, DMX, upgrades, the OLED screens and troubleshooting. It was written for firmware 2.6.7 (Rocklin) and updated November 30, 2026.
 
+**Contents**
+
+- [Introduction](#introduction)
+- [Making a bootable SD card](#making-a-bootable-sd-card)
+- [Home](#home)
+  - [Getting it on the network](#getting-it-on-the-network)
+- [Networking](#networking)
+  - [Setting a static IP address](#setting-a-static-ip-address)
+    - [Router documentation](#router-documentation)
+    - [Setting a static address on the controller](#setting-a-static-address-on-the-controller)
+- [Input Settings](#input-settings)
+  - [E1.31 (sACN) and DDP](#e131-sacn-and-ddp)
+  - [Mapping E1.31 universes to pixel outputs](#mapping-e131-universes-to-pixel-outputs)
+  - [How DDP start channels work](#how-ddp-start-channels-work)
+- [Outputs](#outputs)
+  - [Master Brightness](#master-brightness)
+  - [Setting the pixel color order](#setting-the-pixel-color-order)
+  - [Pixel tests](#pixel-tests)
+    - [When a test lights nothing](#when-a-test-lights-nothing)
+- [DMX](#dmx)
+  - [Using DMX](#using-dmx)
+  - [Using a long-range pixel board](#using-a-long-range-pixel-board)
+- [Configs](#configs)
+  - [Saving, backups and rebooting](#saving-backups-and-rebooting)
+  - [Upgrading to a new version](#upgrading-to-a-new-version)
+  - [Testing development versions](#testing-development-versions)
+- [OLED screens](#oled-screens)
+  - [Stats](#stats)
+  - [QR code](#qr-code)
+  - [Version](#version)
+  - [Network](#network)
+  - [Pixel Test](#pixel-test)
+- [Troubleshooting quick reference](#troubleshooting-quick-reference)
 
 ## Introduction
 
