@@ -30,6 +30,7 @@ The pages below go into each part in detail.
 
 | Page | What it covers |
 |---|---|
+| [User Manual](User-Manual) | How to set up and use the controller: SD card, network and static IP, E1.31 and DDP mapping, color order and pixel tests, DMX, upgrades, the OLED screens and troubleshooting. Includes screenshots. |
 | [Cog and memory map](Cog-and-memory-map) | Every cog the firmware starts, and how each one uses hub RAM and its LUT. Includes a diagram. |
 | [W6100 sockets and cog 0 networking](W6100-sockets-and-cog-0-networking) | What each of the W6100's 8 sockets is used for, and how cog 0 switches between its web tasks. Includes two diagrams. |
 | [P2 pin map](P2-pin-map) | What each of the 64 P2 I/O pins connects to, grouped by device. Includes a diagram. |
