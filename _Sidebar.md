@@ -1,7 +1,7 @@
 **Blitzen 24 wiki**
 
 - [Home](Home)
-- [User Manual](User-Manual)
+- [Blitzen 24 User Manual](Blitzen-24-User-Manual)
 - [Cog and memory map](Cog-and-memory-map)
 - [P2 pin map](P2-pin-map)
 - [W6100 sockets and cog 0 networking](W6100-sockets-and-cog-0-networking)
