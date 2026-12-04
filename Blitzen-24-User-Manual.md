@@ -1,4 +1,4 @@
-This manual covers setting up and running a Blitzen 24 Edge: making a bootable SD card, getting it on the network, mapping E1.31 and DDP, color order and pixel tests, DMX, upgrades, the OLED screens and troubleshooting. It was written for firmware 2.6.7 (Rocklin) and updated November 30, 2026.
+This manual covers setting up and running a Blitzen 24 Edge: making a bootable SD card, getting it on the network, mapping E1.31 and DDP, color order and pixel tests, DMX, upgrades, the OLED screens and troubleshooting. It was written for firmware 2.6.9 (Rocklin) and updated December 4, 2026.
 
 **Contents**
 
@@ -32,11 +32,12 @@ This manual covers setting up and running a Blitzen 24 Edge: making a bootable S
   - [Version](#version)
   - [Network](#network)
   - [Pixel Test](#pixel-test)
+  - [SD card error](#sd-card-error)
 - [Troubleshooting quick reference](#troubleshooting-quick-reference)
 
 ## Introduction
 
-The Blitzen 24 Edge is an Ethernet pixel controller: it takes E1.31 (sACN) or DDP from a sequencer such as xLights or FPP and drives 24 WS2811/WS2812 pixel outputs, plus 4 more outputs (25–28) for either DMX or a long-range pixel board. This manual covers release **2.6.7 (Rocklin)**; the development channel is at 2.6.8 Dev.
+The Blitzen 24 Edge is an Ethernet pixel controller: it takes E1.31 (sACN) or DDP from a sequencer such as xLights or FPP and drives 24 WS2811/WS2812 pixel outputs, plus 4 more outputs (25–28) for either DMX or a long-range pixel board. This manual covers release **2.6.9 (Rocklin)**.
 
 | Part | What it does |
 | --- | --- |
@@ -63,13 +64,13 @@ Use **Blitzen Bootmaker** on a Windows PC: it downloads the current firmware, fo
 
 **What the P2 needs.** The boot ROM is fussier than Windows. The card needs an MBR partition table (not GPT), a FAT32 file system (not exFAT or FAT16), and `_BOOT_P2.BIX` in the root directory in one contiguous piece. A card can look fine in Explorer and still leave the controller dark. If Check card says the boot file is fragmented, click **Fix boot file**.
 
-**Without Bootmaker.** Download the release zip, for example [Blitzen 24 Edge 2.6.7 (Rocklin).zip](<https://filesgriswoldfxcom.blob.core.windows.net/firmware/Blitzen24/Blitzen%2024%20Edge%202.6.7%20(Rocklin).zip>), and copy everything in it to the root of a freshly formatted FAT32 card. Copy `_BOOT_P2.BIX` first, so it lands in one piece.
+**Without Bootmaker.** Download the release zip, for example [Blitzen 24 Edge 2.6.9 (Rocklin).zip](<https://filesgriswoldfxcom.blob.core.windows.net/firmware/Blitzen24/Blitzen%2024%20Edge%202.6.9%20(Rocklin).zip>), and copy everything in it to the root of a freshly formatted FAT32 card. Copy `_BOOT_P2.BIX` first, so it lands in one piece.
 
 **First boot.** With no `blitzen.cfg` on the card, the controller makes a new one: DHCP on, a random MAC address, brightness 100%, and the hostname `blitzen-` plus the last four hex digits of the MAC. The OLED shows **New config saved.** If it shows **Missing SD Card?** with a mount error, the card isn't readable: run Check card on it.
 
 ## Home
 
-The Home page is the first page you see when you browse to the controller. Its Input Stats box shows packets per second and drops per second, so you can tell at a glance whether the sequencer's data is arriving. Drops are packets that no output uses: a universe that isn't mapped, or DDP data outside every output's channels. A steady drop count means the sequencer is sending something this controller isn't set up for.
+The Home page is the first page you see when you browse to the controller. It has a short card for each page in the menu, saying what that page is for. Its Input Stats box shows **Decodes** (packets per second) and **Drops** (drops per second), so you can tell at a glance whether the sequencer's data is arriving. Drops are packets that no output uses: a universe that isn't mapped, or DDP data outside every output's channels. A steady drop count means the sequencer is sending something this controller isn't set up for.
 
 ### Getting it on the network
 
@@ -78,11 +79,11 @@ Plug the controller into a switch on a network with a DHCP server (most home rou
 1. Connect the Ethernet port to your switch or router and power the controller.
 2. Turn the encoder to the **Network** screen. It shows the hostname (without ".local"), the IP address, the MAC address and the link speed/duplex.
 3. In a browser on the same network, open `http://<hostname>.local/`, for example `http://blitzen-a1b2.local/`. Or type the IP address from the Network screen, or scan the **QR code** screen with a phone.
-4. The Home page opens. Its **Input Stats** box shows packets per second and drops per second, refreshed about once a second.
+4. The Home page opens. Its **Input Stats** box shows **Decodes** (packets per second) and **Drops** (drops per second), refreshed about once a second.
 
-![Home page of a controller named house, with Input Stats showing 240 pkt/sec and 0 drops/sec](images/user-manual-home.png)
+![Home page of a controller named house: a card for each page including DMX, and Input Stats showing Decodes 240 pkt/sec and Drops 0 drops/sec](images/user-manual-home-2.png)
 
-*Home page. Input Stats on the right show packets per second and drops per second.*
+*Home page. Input Stats on the right show Decodes and Drops per second.*
 
 If `.local` names don't resolve on your PC, use the IP address. mDNS works on Windows 10/11, macOS, iOS and most Linux systems, but some VLANs and Wi-Fi guest networks block it.
 
@@ -343,10 +344,10 @@ Configs saves the running configuration, backs it up, shows the firmware version
 | **Save Running Configuration to Boot Config** | Writes the settings in use now to `blitzen.cfg` on the card, so they survive a reboot. The **Save** link in the Unsaved changes banner does the same. |
 | **Download Running Configuration** | Downloads the settings in use right now, including changes not yet saved, as `runningconfig.cfg`. |
 | **Download Boot Configuration** | Downloads the saved `blitzen.cfg`: what the controller loads at power-on. |
-| **Upload Configuration File** | Loads a `.cfg` file you choose into the running configuration. |
+| **Upload Configuration File** | Loads a `.cfg` file you choose into the running configuration. It keeps this controller's network settings unless **Overwrite Network Config** is ticked. |
 | **Reboot Controller** | Restarts the controller after you confirm. Pixels go dark for about 15 seconds. |
 
-**Uploading a configuration.** Choose the `.cfg` file, click **Upload**, then click **Save Running Configuration to Boot Config** and reboot so every setting takes effect. The file carries everything: outputs, universes and start channels, names, color orders, brightness, DMX, and the network settings, including the hostname, IP address and MAC address. The MAC address can't be changed on the web pages, so use uploads to restore a controller's own backup. Don't upload one controller's file to another controller on the same network: the two would share a MAC address and fight over the network.
+**Uploading a configuration.** Choose the `.cfg` file, click **Upload**, then click **Save Running Configuration to Boot Config** and reboot so every setting takes effect. The file carries everything: outputs, universes and start channels, names, color orders, brightness, DMX and the network settings. By default the upload keeps this controller's own network settings (MAC Address, IP Address, Subnet Mask, Gateway, DHCP, DNS Server, Speed/Duplex and Hostname) and loads the rest from the file, so you can copy one controller's setup to another. To load the file's network settings too, tick **Overwrite Network Config** under the Upload button first; a warning lists the settings it will replace. Tick it only to restore a controller from its own backup, or to set up a replacement for a failed controller: with another controller's file, the two would share a MAC address and fight over the network. For the same reason, don't copy `blitzen.cfg` onto another controller's SD card by hand; that always copies the network settings.
 
 **Rebooting with unsaved changes.** If anything is unsaved, Reboot Controller doesn't restart straight away. It shows **Unsaved changes** with two links: **Save first** saves and then lets you reboot, and **Reboot anyway** restarts and loses the unsaved changes.
 
@@ -354,9 +355,9 @@ Configs saves the running configuration, backs it up, shows the firmware version
 
 Upgrade from the controller itself: **Configs** shows **Upgrade Available** when a newer release is on the server, and one click downloads, checks and installs it. The controller needs internet access, so it needs a working gateway and DNS.
 
-![Configs page showing Save, Upload, Download, version 2.6.7, Firmware up to date, Reboot Controller and Development Firmware](images/user-manual-configs.png)
+![Configs page showing Save, Upload with the Overwrite Network Config checkbox, Download, version 2.6.8, Firmware up to date, Reboot Controller and Development Firmware](images/user-manual-configs-2.png)
 
-*Configs page: save and back up the configuration, check the version and upgrade status, reboot, and reach Development Firmware.*
+*Configs page: save and back up the configuration, upload it with or without the network settings, check the version and upgrade status, reboot, and reach Development Firmware.*
 
 1. Save any changes first. Upgrades are blocked while the **Unsaved changes** banner is showing.
 2. Open **Configs**. Under the version and uptime it shows **Firmware up to date**, **Upgrade Available** with the new version's name, or an error: "Cant resolve files.griswoldfx.com" (check the gateway and DNS), "Cant connect to files.griswoldfx.com" (check the gateway and that your network lets the controller reach the internet), or "Response Code" with a number (the server answered with an error: try again later).
@@ -370,11 +371,11 @@ Upgrade from the controller itself: **Configs** shows **Upgrade Available** when
 
 **Upgrading with the card in a PC.** Run Bootmaker on the **Production (Main)** channel with the card in the PC. It writes only the files that changed and never touches `BLITZEN.CFG`.
 
-**Keep a copy of your settings.** Before any upgrade, use **Download Boot Configuration** on Configs. To restore it later, use **Upload Configuration File** on the same page.
+**Keep a copy of your settings.** Before any upgrade, use **Download Boot Configuration** on Configs. To restore it later, use **Upload Configuration File** on the same page; tick **Overwrite Network Config** if you also want its network settings back.
 
 ### Testing development versions
 
-Development (Dev) builds carry new features before they are released; their version ends in **Dev**, such as 2.6.8 (Rocklin) Dev. They are tested on real hardware but may still have bugs, so try them on a controller you can afford to have dark.
+Development (Dev) builds carry new features before they are released; their version ends in **Dev**, such as 2.6.9 (Rocklin) Dev. They are tested on real hardware but may still have bugs, so try them on a controller you can afford to have dark.
 
 **Install a Dev build from the controller.**
 
@@ -430,7 +431,7 @@ Shows the firmware version and the uptime as days:hours:minutes:seconds. `3:04:1
 
 ![OLED Version screen: Blitzen 24 Edge 2.6.7 (Rocklin), Uptime 3:04:12:09](images/user-manual-oled-version.png)
 
-*Version: 2.6.7 (Rocklin), up for 3 days, 4 hours.*
+*Version: 2.6.9 (Rocklin), up for 3 days, 4 hours.*
 
 ### Network
 
@@ -462,12 +463,30 @@ The Pixel Test screen lists the ports with a test running, each number shown in 
 
 Leaving the Pixel Test screen stops all tests; the display going to sleep does not. The web page and the OLED share the same tests, so a test started on one shows on the other.
 
+### SD card error
+
+If the controller can't read its SD card, the display turns on by itself, even if it had gone to sleep, and shows a gray SD card with a red X and **SD ERROR**. While it's showing:
+
+- The knob and button don't change screens, and any pixel test stops.
+- Web pages stored on the card don't load. Your browser shows **SD card error** with the page it couldn't read and an error code, such as `Error -20: E_NOT_MOUNTED`. Note the code if you report the problem.
+- The controller tries to restart the card every few seconds on its own.
+
+![OLED SD card error screen: a gray SD card with orange contacts and a red X on the left, a large red SD and a white ERROR on the right](images/user-manual-oled-sd-error.png)
+
+*SD card error: shown until the controller can read the card again.*
+
+When the card answers again, the error screen clears, the normal screen comes back and the web pages load again. You don't need to reboot.
+
+**If it doesn't clear.** Take the card out and push it back in firmly. The controller finds it again within about 10 seconds. If the error keeps coming back, the card is failing: make a new card with Bootmaker (see *Making a bootable SD card*) and restore your settings from the copy you downloaded on Configs.
+
 ## Troubleshooting quick reference
 
 | Symptom | Likely cause | What to do |
 | --- | --- | --- |
 | Controller stays dark at power-on | Card not bootable: exFAT, GPT, or a fragmented `_BOOT_P2.BIX` | Bootmaker **Check card**, then **Fix boot file** or rewrite the card |
 | OLED shows **Missing SD Card?** | Card missing or unreadable | Reseat the card; run Check card |
+| OLED shows **SD ERROR** | The controller can't read the SD card | Wait a few seconds for it to clear; if it doesn't, reseat the card. Replace a card that keeps failing |
+| Browser shows **SD card error** | The controller can't read the SD card | See *SD card error* under OLED screens |
 | `<hostname>.local` doesn't open | mDNS blocked or not supported on that network | Use the IP from the OLED **Network** screen |
 | Settings gone after a reboot | Changes were not saved | Click **Save** in the Unsaved changes banner, or Configs > Save Running Configuration |
 | Home page Input Stats show 0 pkt/sec | Sequencer sending to the wrong IP, wrong protocol, or multicast | Check the IP, match E1.31/DDP, use unicast |

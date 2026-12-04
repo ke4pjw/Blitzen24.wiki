@@ -1,6 +1,6 @@
 Blitzen 24 Edge is an Ethernet pixel controller for holiday and show lighting. It takes E1.31 (sACN) or DDP from a sequencer such as xLights or FPP, and drives 24 WS2811/WS2812 pixel outputs plus 4 more outputs for pixels or DMX. It runs on a Parallax Propeller 2 (P2), with a WIZnet W6100 Ethernet chip, a microSD card, a small colour OLED and a rotary encoder.
 
-The current release is **2.6.7 (Rocklin)**, released 2026-11-13.
+The current release is **2.6.9 (Rocklin)**, released 2026-12-04.
 
 **Contents**
 
@@ -52,7 +52,7 @@ The pages below go into each part in detail.
 | Source, hardware and work items | [Blitzen 24 repository](https://griswoldfx.visualstudio.com/_git/Blitzen%2024) in this project. Each release has a branch named `Blitzen_24_Edge_<version>_<name>`. |
 | Source mirror | [github.com/ke4pjw/Blitzen24](https://github.com/ke4pjw/Blitzen24) |
 | Release history | [CHANGELOG.md](https://griswoldfx.visualstudio.com/_git/Blitzen%2024?path=/CHANGELOG.md) |
-| Firmware download | [Blitzen 24 Edge 2.6.7 (Rocklin).zip](https://filesgriswoldfxcom.blob.core.windows.net/firmware/Blitzen24/Blitzen%2024%20Edge%202.6.7%20(Rocklin).zip): everything that goes on the SD card |
+| Firmware download | [Blitzen 24 Edge 2.6.9 (Rocklin).zip](https://filesgriswoldfxcom.blob.core.windows.net/firmware/Blitzen24/Blitzen%2024%20Edge%202.6.9%20(Rocklin).zip): everything that goes on the SD card |
 | SD card tool | [Blitzen Bootmaker 1.2.0 installer](https://filesgriswoldfxcom.blob.core.windows.net/tools/BlitzenBootmaker/BlitzenBootmakerSetup-1.2.0.exe), for Windows. It downloads the firmware and makes bootable cards. |
 | Updates and discussion | [Parallax Forums updates thread](https://forums.parallax.com/discussion/174560/blitzen-24-e1-31-pixel-light-controller-updates-thread/) |
 | Bugs and features | [Boards](https://griswoldfx.visualstudio.com/Blitzen%2024/_boards) in this project |
